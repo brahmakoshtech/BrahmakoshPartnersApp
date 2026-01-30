@@ -2,23 +2,23 @@ import 'dart:ui';
 
 import 'package:brahmakoshpartners/core/const/assets.dart';
 import 'package:brahmakoshpartners/core/const/colours.dart';
-import 'package:brahmakoshpartners/features/chat/pages/chat_screen.dart';
+import 'package:brahmakoshpartners/features/call/pages/call_screen.dart';
+import 'package:brahmakoshpartners/features/conversations/views/conversation_screen.dart';
 import 'package:brahmakoshpartners/features/earning/pages/earning_screen.dart';
 import 'package:brahmakoshpartners/features/home/pages/home_screen.dart';
 import 'package:brahmakoshpartners/features/profile/pages/profile_screen.dart';
-import 'package:brahmakoshpartners/features/training/pages/training_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
-class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+class Home extends StatefulWidget {
+  const Home({super.key});
 
   @override
-  State<MainShell> createState() => _MainShellState();
+  State<Home> createState() => _HomeState();
 }
 
-class _MainShellState extends State<MainShell> {
+class _HomeState extends State<Home> {
   int _currentIndex = 0;
   bool _isDialogOpen = false;
 
@@ -37,8 +37,8 @@ class _MainShellState extends State<MainShell> {
       ),
 
       const ChatScreen(),
+      const CallScreen(),
       const EarningScreen(),
-      const TrainingScreen(),
       const ProfileScreen(),
     ];
   }
@@ -145,7 +145,29 @@ class BottomNav extends StatelessWidget {
                     BlendMode.srcIn,
                   ),
                 ),
-                label: 'Chat',
+                label: 'Conversation',
+              ),
+
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  Assets.icCallIcon,
+                  width: 22.w,
+                  height: 22.w,
+                  colorFilter: const ColorFilter.mode(
+                    Colours.grey667993,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  Assets.icCallIcon,
+                  width: 24.w,
+                  height: 24.w,
+                  colorFilter: const ColorFilter.mode(
+                    Colours.orangeFF9F07,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                label: 'Call',
               ),
 
               BottomNavigationBarItem(
@@ -159,7 +181,7 @@ class BottomNav extends StatelessWidget {
                   ),
                 ),
                 activeIcon: SvgPicture.asset(
-                  Assets.icEarning,
+                  Assets.icTraining,
                   width: 24.w,
                   height: 24.w,
                   colorFilter: const ColorFilter.mode(
@@ -168,28 +190,6 @@ class BottomNav extends StatelessWidget {
                   ),
                 ),
                 label: 'Earning',
-              ),
-
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset(
-                  Assets.icTraining,
-                  width: 22.w,
-                  height: 22.w,
-                  colorFilter: const ColorFilter.mode(
-                    Colours.grey667993,
-                    BlendMode.srcIn,
-                  ),
-                ),
-                activeIcon: SvgPicture.asset(
-                  Assets.icTraining,
-                  width: 24.w,
-                  height: 24.w,
-                  colorFilter: const ColorFilter.mode(
-                    Colours.orangeFF9F07,
-                    BlendMode.srcIn,
-                  ),
-                ),
-                label: 'Training',
               ),
 
               BottomNavigationBarItem(

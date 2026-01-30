@@ -1,241 +1,217 @@
-import 'package:brahmakoshpartners/core/const/colours.dart';
-import 'package:brahmakoshpartners/core/const/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:brahmakoshpartners/core/const/colours.dart';
+import 'package:brahmakoshpartners/core/const/fonts.dart';
 
-class ChatScreen extends StatefulWidget {
+class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
 
   @override
-  State<ChatScreen> createState() => _ChatScreenState();
-}
-
-class _ChatScreenState extends State<ChatScreen> {
-  int selectedTab = 0;
-
-  final tabs = ['All', 'Video', 'Audio', 'Chat'];
-
-  @override
   Widget build(BuildContext context) {
+    final dummyChat = [
+      {'text': 'Hello Acharya ji 🙏', 'isMe': false},
+      {'text': 'Namaste, how can I help you?', 'isMe': true},
+      {'text': 'I want guidance about my career.', 'isMe': false},
+      {'text': 'Sure, tell me your age and profession.', 'isMe': true},
+      {'text': 'I am 27, working in IT.', 'isMe': false},
+    ];
+
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF1C1B4F), Color(0xFF050617)],
-          ),
+      backgroundColor: Colours.blue020617,
+      appBar: AppBar(
+        backgroundColor: Colours.blue020617,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colours.white),
+          onPressed: () => Navigator.pop(context),
         ),
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            /// PROFILE PIC
+            Container(
+              height: 36.w,
+              width: 36.w,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  colors: [Colours.orangeF6B537, Colours.orangeD29F22],
+                ),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                'R',
+                style: TextStyle(
+                  fontFamily: Fonts.bold,
+                  fontSize: 16.sp,
+                  color: Colours.black0F1729,
+                ),
+              ),
+            ),
+
+            10.w.horizontalSpace,
+
+            /// NAME
+            Text(
+              'Rahul Sharma',
+              style: TextStyle(
+                fontFamily: Fonts.semiBold,
+                fontSize: 16.sp,
+                color: Colours.white,
+              ),
+            ),
+          ],
+        ),
+
+        /// RIGHT: EARNING + RATE
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 12.w),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                16.verticalSpace,
-
-                /// TITLE
                 Text(
-                  'Consultations',
+                  '+₹250',
                   style: TextStyle(
-                    fontSize: 24.sp,
                     fontFamily: Fonts.bold,
-                    color: Colors.white,
+                    fontSize: 14.sp,
+                    color: Colours.orangeFF9F07,
                   ),
                 ),
-
-                20.verticalSpace,
-
-                /// FILTER TABS
-                Container(
-                  height: 48.h,
-                  padding: EdgeInsets.all(8.w),
-                  decoration: BoxDecoration(
-                    color: Colours.blue11172F,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Row(
-                    children: List.generate(tabs.length, (index) {
-                      final isActive = selectedTab == index;
-                      return Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() => selectedTab = index);
-                          },
-                          child: AnimatedContainer(
-                            height: 34.h,
-                            duration: const Duration(milliseconds: 200),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: isActive
-                                  ? Colours.orangeF6B537
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Text(
-                              tabs[index],
-                              style: TextStyle(
-                                fontSize: 18.sp,
-                                fontFamily: Fonts.semiBold,
-                                color: isActive
-                                    ? Colours.black0E0E0E
-                                    : Colours.grey858585,
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                  ),
-                ),
-
-                38.verticalSpace,
-
-                /// LIST
-                Expanded(
-                  child: ListView(
-                    physics: const BouncingScrollPhysics(),
-                    children: [
-                      ConsultationTile(
-                        name: 'Rahul Sharma',
-                        time: 'Today, 10:30 AM',
-                        duration: '15 min',
-                        amount: '+₹750',
-                        rate: '₹50',
-                        icon: Icons.videocam_rounded,
-                        iconBg: const Color(0xFF6B3FA0),
-                      ),
-                      ConsultationTile(
-                        name: 'Priya Singh',
-                        time: 'Today, 9:15 AM',
-                        duration: '10 min',
-                        amount: '+₹450',
-                        rate: '₹45',
-                        icon: Icons.call_rounded,
-                        iconBg: const Color(0xFF355C9A),
-                      ),
-                      ConsultationTile(
-                        name: 'Amit Verma',
-                        time: 'Yesterday',
-                        duration: '22 min',
-                        amount: '+₹660',
-                        rate: '₹30',
-                        icon: Icons.chat_rounded,
-                        iconBg: const Color(0xFF6A3E2E),
-                      ),
-                      ConsultationTile(
-                        name: 'Sneha Gupta',
-                        time: 'Yesterday',
-                        duration: '05 min',
-                        amount: '+₹250',
-                        rate: '₹50',
-                        icon: Icons.videocam_rounded,
-                        iconBg: const Color(0xFF5A2C91),
-                      ),
-                    ],
+                Text(
+                  '₹50 / min',
+                  style: TextStyle(
+                    fontFamily: Fonts.regular,
+                    fontSize: 11.sp,
+                    color: Colours.grey75879A,
                   ),
                 ),
               ],
             ),
           ),
-        ),
+        ],
+      ),
+
+      body: Column(
+        children: [
+          /// CHAT LIST
+          Expanded(
+            child: ListView.builder(
+              reverse: true,
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              itemCount: dummyChat.length,
+              itemBuilder: (context, index) {
+                final item =
+                    dummyChat[dummyChat.length - 1 - index];
+
+                return _ChatBubble(
+                  text: item['text'] as String,
+                  isMe: item['isMe'] as bool,
+                );
+              },
+            ),
+          ),
+
+          /// INPUT BAR
+          Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
+            child: Container(
+              padding: EdgeInsets.only(left: 16.w),
+              decoration: BoxDecoration(
+                color: Colours.blue1D283A,
+                borderRadius: BorderRadius.circular(28.r),
+                border: Border.all(color: Colours.blue151E30),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      maxLines: null,
+                      style: TextStyle(
+                        fontFamily: Fonts.regular,
+                        fontSize: 14.sp,
+                        color: Colours.white,
+                      ),
+                      decoration: InputDecoration(
+                        hintText: 'Type your message...',
+                        hintStyle: TextStyle(
+                          color: Colours.grey75879A,
+                          fontSize: 14.sp,
+                        ),
+                        border: InputBorder.none,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: EdgeInsets.all(6.w),
+                    height: 42.w,
+                    width: 42.w,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colours.orangeFF9F07,
+                    ),
+                    child: Icon(
+                      Icons.send_rounded,
+                      color: Colours.black0F1729,
+                      size: 20.sp,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
+class _ChatBubble extends StatelessWidget {
+  final String text;
+  final bool isMe;
 
-class ConsultationTile extends StatelessWidget {
-  final String name;
-  final String time;
-  final String duration;
-  final String amount;
-  final String rate;
-  final IconData icon;
-  final Color iconBg;
-
-  const ConsultationTile({
-    super.key,
-    required this.name,
-    required this.time,
-    required this.duration,
-    required this.amount,
-    required this.rate,
-    required this.icon,
-    required this.iconBg,
+  const _ChatBubble({
+    required this.text,
+    required this.isMe,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: Colours.blue0F172A,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: Colours.blue1D283A),
-      ),
-      child: Row(
-        children: [
-          /// ICON
-          Container(
-            width: 44.w,
-            height: 44.w,
-            decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
-            child: Icon(icon, color: Colors.white, size: 22.sp),
+    return Align(
+      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.72,
+        ),
+        margin: EdgeInsets.only(
+          bottom: 12.h,
+          left: isMe ? 48.w : 0,
+          right: isMe ? 0 : 48.w,
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: isMe
+              ? Colours.orangeFF9F07
+              : Colours.blue1D283A,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(16.r),
+            topRight: Radius.circular(16.r),
+            bottomLeft:
+                isMe ? Radius.circular(16.r) : Radius.circular(4.r),
+            bottomRight:
+                isMe ? Radius.circular(4.r) : Radius.circular(16.r),
           ),
-
-          14.horizontalSpace,
-
-          /// DETAILS
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontFamily: Fonts.bold,
-                    color: Colours.white,
-                  ),
-                ),
-                4.verticalSpace,
-                Text(
-                  '$time · $duration',
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    fontFamily: Fonts.regular,
-                    color: Colours.grey46566A,
-                  ),
-                ),
-              ],
-            ),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontFamily: Fonts.regular,
+            fontSize: 14.sp,
+            color: isMe
+                ? Colours.black0F1729
+                : Colours.white,
           ),
-
-          /// AMOUNT
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                amount,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontFamily: Fonts.bold,
-                  color: Colours.orangeD79E25,
-                ),
-              ),
-              4.verticalSpace,
-              Text(
-                'Rate: $rate',
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontFamily: Fonts.regular,
-                  color: Colours.grey344153,
-                ),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

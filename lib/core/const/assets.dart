@@ -9,6 +9,7 @@ class Assets {
   static String icProfile = "assets/icons/profile.svg";
   static String icVideo = 'assets/icons/VideoCall.svg';
   static String icCall = 'assets/icons/phoneConsult.svg';
+  static String icCallIcon = 'assets/icons/callIcon.svg';
   static String icChatConsult = 'assets/icons/ChatConsult.svg';
   static String icEditPen = 'assets/icons/editPen.svg';
   static String icLoadingLottie = 'assets/lotties/Loading.json';

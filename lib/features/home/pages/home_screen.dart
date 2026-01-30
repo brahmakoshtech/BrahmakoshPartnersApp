@@ -128,53 +128,94 @@ class _HomeScreenState extends State<HomeScreen> {
 
 class _Header extends StatelessWidget {
   final HomeStatus status;
-
-  const _Header({required this.status});
+  const _Header({super.key, required this.status});
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        // LEFT CONTENT
-        Positioned(
-          top: 24.h,
-          left: 16.w,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          /// LEFT: PROFILE
+          Row(
             children: [
-              RichText(
-                text: TextSpan(
-                  text: 'Brahmakosh ',
-                  style: TextStyle(
-                    fontSize: 18.sp,
-                    fontFamily: Fonts.bold,
-                    color: Colours.white,
-                  ),
-                  children: [
-                    TextSpan(
-                      text: 'Partners',
-                      style: TextStyle(
-                        color: Colours.orangeDE8E0C,
-                        fontFamily: Fonts.bold,
-                        fontSize: 18.sp,
-                      ),
-                    ),
-                  ],
+              /// AVATAR
+              Container(
+                height: 44.w,
+                width: 44.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colours.blue020617,
+                  border: Border.all(color: Colours.blue151E30),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.person_outline,
+                  size: 22.sp,
+                  color: Colours.orangeF4BD2F,
                 ),
               ),
-              4.verticalSpace,
+
+              12.w.horizontalSpace,
+
+              /// NAME
               Text(
-                'Welcome, Acharya Vikram',
+                'Acharya Vikram',
                 style: TextStyle(
-                  fontSize: 14.sp,
-                  color: Colours.grey697C86,
-                  fontFamily: Fonts.regular,
+                  fontSize: 16.sp,
+                  fontFamily: Fonts.bold,
+                  color: Colours.white,
                 ),
               ),
             ],
           ),
-        ),
-      ],
+
+          /// RIGHT: NOTIFICATIONS
+          if (status == HomeStatus.offline)
+            GestureDetector(
+              onTap: () {
+                // TODO: open notifications screen
+              },
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(right: 4),
+                    child: Container(
+                      height: 40.w,
+                      width: 40.w,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colours.blue020617,
+                        border: Border.all(color: Colours.blue151E30),
+                      ),
+                      child: Icon(
+                        Icons.notifications_none_outlined,
+                        color: Colours.white,
+                        size: 22.sp,
+                      ),
+                    ),
+                  ),
+
+                  /// BADGE (optional)
+                  Positioned(
+                    top: -2,
+                    right: 6,
+                    child: Container(
+                      height: 10.w,
+                      width: 10.w,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colours.redFF0000,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

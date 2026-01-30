@@ -1,9 +1,13 @@
 import 'dart:async';
 import 'package:brahmakoshpartners/core/const/colours.dart';
 import 'package:brahmakoshpartners/core/const/fonts.dart';
+import 'package:brahmakoshpartners/core/routes/app_pages.dart';
+import 'package:brahmakoshpartners/core/services/current_user.dart';
+import 'package:brahmakoshpartners/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
+import 'package:get/get.dart';
+import 'package:get/route_manager.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,9 +21,8 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-    Timer(const Duration(seconds: 2), () {
-      if (!mounted) return;
-      context.go('/login');
+    Future.delayed(Duration(seconds: 2), () {
+      Get.find<AuthController>().handleAppOpen();
     });
   }
 

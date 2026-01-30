@@ -42,6 +42,17 @@ dependencies:
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.2.3
   lottie: ^3.3.1
+  image_picker: ^1.2.1
+  get: ^4.7.3
+  dio: ^5.9.1
+  flutter_secure_storage: ^10.0.0
+  hive: ^2.2.3
+  pretty_logger: ^1.0.0
+  pretty_dio_logger: ^1.4.0
+  hive_flutter: ^1.1.0
+  google_sign_in: ^7.2.0
+  socket_io_client: ^3.1.4
+  firebase_core: ^4.4.0
 
 dev_dependencies:
   flutter_test:

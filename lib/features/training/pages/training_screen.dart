@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/route_manager.dart';
+import 'package:go_router/go_router.dart';
 import 'package:brahmakoshpartners/core/const/colours.dart';
 import 'package:brahmakoshpartners/core/const/fonts.dart';
 
@@ -10,143 +12,98 @@ class TrainingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(gradient: Colours.appBackgroundGradient),
+        decoration: const BoxDecoration(
+          gradient: Colours.appBackgroundGradient,
+        ),
         child: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              24.verticalSpace,
-
-              /// TITLE
+              /// BACK BUTTON
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Training & Tips',
-                      style: TextStyle(
-                        fontSize: 24.sp,
-                        fontFamily: Fonts.bold,
-                        color: Colours.whiteE9EAEC,
-                      ),
-                    ),
-                    Text(
-                      'Enhance yours skills',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontFamily: Fonts.regular,
-                        color: Colours.grey697C86,
-                      ),
-                    ),
-                  ],
+                padding: EdgeInsets.only(left: 8.w),
+                child: IconButton(
+                  onPressed: () => Get.back(),
+                  icon: Icon(
+                    Icons.chevron_left,
+                    size: 28.sp,
+                    color: Colours.white,
+                  ),
                 ),
               ),
 
-              6.verticalSpace,
-
-              /// SUBTITLE
-              16.verticalSpace,
-
-              /// DIVIDER
-              Container(
-                height: 1,
-                width: double.infinity,
-                color: Colours.white.withOpacity(0.08),
-              ),
-
-              46.verticalSpace,
-
-              /// TRAINING CARD
-              _TrainingCard(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TrainingCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Container(
-        width: double.infinity,
-        height: 200.h,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20.r),
-          color: Colours.blue0F172A,
-          border: Border.all(color: Colours.blue1D283A),
-        ),
-        child: Column(
-          children: [
-            /// THUMBNAIL PLACEHOLDER
-            Container(
-              height: 130.h,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colours.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-              ),
-            ),
-
-            /// CONTENT
-            Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 0.h),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  /// TEXT
-                  Expanded(
+              /// MAIN CONTENT
+              Expanded(
+                child: Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 32.w),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        /// ICON
+                        Container(
+                          height: 96.w,
+                          width: 96.w,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colours.blue020617,
+                            border: Border.all(color: Colours.blue1D283A),
+                          ),
+                          child: Icon(
+                            Icons.school_outlined,
+                            size: 48.sp,
+                            color: Colours.orangeF4BD2F,
+                          ),
+                        ),
+
+                        32.h.verticalSpace,
+
+                        /// TITLE
                         Text(
-                          'Advanced Vastu Tips for 2026',
+                          'Training Coming Soon',
+                          textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 14.sp,
-                            fontFamily: Fonts.regular,
+                            fontFamily: Fonts.bold,
+                            fontSize: 22.sp,
                             color: Colours.white,
                           ),
                         ),
-                        6.verticalSpace,
+
+                        12.h.verticalSpace,
+
+                        /// MESSAGE
                         Text(
-                          'Professional Development',
+                          'We are preparing professional training and tips\n'
+                          'to help you grow, earn more, and serve better.',
+                          textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 12.sp,
                             fontFamily: Fonts.regular,
-                            color: Colours.grey6B788C,
+                            fontSize: 14.sp,
+                            color: Colours.grey75879A,
+                            height: 1.5,
                           ),
                         ),
+
+                        24.h.verticalSpace,
+
+                        /// SUB MESSAGE
+                        Text(
+                          'Stay tuned. This section will be unlocked soon.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: Fonts.medium,
+                            fontSize: 13.sp,
+                            color: Colours.grey697C86,
+                          ),
+                        ),
+                        100.verticalSpace,
                       ],
                     ),
                   ),
-
-                  /// WATCH BUTTON
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 14.w,
-                      vertical: 6.h,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(color: Colours.orange956E47),
-                    ),
-                    child: Text(
-                      'Watch',
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: Fonts.bold,
-                        color: Colours.orangeF4BD2F,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

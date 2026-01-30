@@ -1,9 +1,12 @@
-import 'package:brahmakoshpartners/core/const/assets.dart';
+import 'package:brahmakoshpartners/core/routes/app_pages.dart';
+import 'package:brahmakoshpartners/core/services/current_user.dart';
+import 'package:brahmakoshpartners/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:brahmakoshpartners/core/const/colours.dart';
 import 'package:brahmakoshpartners/core/const/fonts.dart';
-import 'package:flutter_svg/svg.dart';
+
+import 'package:get/get.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -23,7 +26,11 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 16.h.verticalSpace,
 
-                _ProfileHeader(),
+                _ProfileHeader(
+                  onEditTap: () {
+                    // TODO: Navigate to edit profile
+                  },
+                ),
 
                 24.h.verticalSpace,
 
@@ -47,16 +54,19 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-
                 16.h.verticalSpace,
 
-                _InfoCard(
-                  title: 'Consultation Modes',
-                  children: const [
-                    _ModeChip(icon: Icons.chat, label: 'Chat'),
-                    _ModeChip(icon: Icons.call, label: 'Audio'),
-                    _ModeChip(icon: Icons.videocam, label: 'Video'),
-                  ],
+                _EditProfileCard(
+                  onTap: () {
+                    // Get.toNamed(AppPages.trainingScreen);
+                  },
+                ),
+                8.h.verticalSpace,
+
+                _GoToTrainingCard(
+                  onTap: () {
+                    Get.toNamed(AppPages.trainingScreen);
+                  },
                 ),
 
                 16.h.verticalSpace,
@@ -89,12 +99,16 @@ class ProfileScreen extends StatelessWidget {
 
                 24.h.verticalSpace,
 
-                _ActionRow(icon: Icons.edit, label: 'Edit Profile'),
                 _ActionRow(
                   icon: Icons.privacy_tip_outlined,
                   label: 'Privacy Policy',
                 ),
                 _ActionRow(
+                  onTap: () {
+                    if (Get.find<AuthController>().signOut()) {
+                      Get.offAllNamed(AppPages.loginScreen);
+                    }
+                  },
                   icon: Icons.logout,
                   label: 'Log Out',
                   color: Colours.redFF0000,
@@ -111,6 +125,10 @@ class ProfileScreen extends StatelessWidget {
 }
 
 class _ProfileHeader extends StatelessWidget {
+  final VoidCallback onEditTap;
+
+  const _ProfileHeader({required this.onEditTap});
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -118,15 +136,15 @@ class _ProfileHeader extends StatelessWidget {
         Container(
           height: 72.w,
           width: 72.w,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [Colours.orangeF6B537, Colours.orangeD29F22],
             ),
           ),
           alignment: Alignment.center,
           child: Text(
-            'A',
+            CurrentUser().userName?[0] ?? "A",
             style: TextStyle(
               fontFamily: Fonts.bold,
               fontSize: 28.sp,
@@ -137,31 +155,150 @@ class _ProfileHeader extends StatelessWidget {
 
         16.w.horizontalSpace,
 
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Acharya Vikram',
-              style: TextStyle(
-                fontFamily: Fonts.bold,
-                fontSize: 18.sp,
-                color: Colours.white,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      CurrentUser().userName ?? "No Name",
+                      style: TextStyle(
+                        fontFamily: Fonts.bold,
+                        fontSize: 18.sp,
+                        color: Colours.white,
+                      ),
+                    ),
+                  ),
+
+                  GestureDetector(
+                    onTap: onEditTap,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colours.blue1D283A,
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(color: Colours.orangeDE8E0C),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.edit,
+                            size: 14.sp,
+                            color: Colours.orangeF4BD2F,
+                          ),
+                          4.w.horizontalSpace,
+                          Text(
+                            'Edit',
+                            style: TextStyle(
+                              fontFamily: Fonts.medium,
+                              fontSize: 12.sp,
+                              color: Colours.orangeF4BD2F,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
-            6.h.verticalSpace,
-            Row(
-              children: [
-                Icon(Icons.star, size: 14.sp, color: Colours.orangeDE8E0C),
-                4.w.horizontalSpace,
-                Text(
-                  '4.8 · 1200 Consultations',
-                  style: TextStyle(fontSize: 13.sp, color: Colours.grey75879A),
-                ),
-              ],
-            ),
-          ],
+
+              6.h.verticalSpace,
+
+              Row(
+                children: [
+                  Icon(Icons.star, size: 14.sp, color: Colours.orangeDE8E0C),
+                  4.w.horizontalSpace,
+                  Text(
+                    '4.8 · 1200 Consultations',
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: Colours.grey75879A,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ],
+    );
+  }
+}
+
+class _EditProfileCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _EditProfileCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16.r),
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: Colours.blue020617,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: Colours.blue151E30),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            /// ICON
+            Container(
+              height: 44.w,
+              width: 44.w,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colours.blue1D283A,
+              ),
+              child: Icon(
+                Icons.edit_outlined,
+                size: 22.sp,
+                color: Colours.orangeF4BD2F,
+              ),
+            ),
+
+            14.w.horizontalSpace,
+
+            /// TEXT
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Edit Profile',
+                    style: TextStyle(
+                      fontFamily: Fonts.semiBold,
+                      fontSize: 15.sp,
+                      color: Colours.white,
+                    ),
+                  ),
+                  6.h.verticalSpace,
+                  Text(
+                    'Update personal and professional details',
+                    style: TextStyle(
+                      fontFamily: Fonts.regular,
+                      fontSize: 13.sp,
+                      color: Colours.grey75879A,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            /// ARROW
+            Icon(Icons.chevron_right, size: 22.sp, color: Colours.grey697C86),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -269,12 +406,19 @@ class _ActionRow extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color? color;
+  final Function()? onTap;
 
-  const _ActionRow({required this.icon, required this.label, this.color});
+  const _ActionRow({
+    required this.icon,
+    required this.label,
+    this.color,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: onTap,
       contentPadding: EdgeInsets.zero,
       leading: Icon(icon, color: color ?? Colours.grey75879A),
       title: Text(
@@ -286,6 +430,80 @@ class _ActionRow extends StatelessWidget {
         ),
       ),
       trailing: const Icon(Icons.chevron_right),
+    );
+  }
+}
+
+class _GoToTrainingCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _GoToTrainingCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16.r),
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: Colours.blue020617,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: Colours.blue151E30),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            /// ICON
+            Container(
+              height: 44.w,
+              width: 44.w,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colours.blue1D283A,
+                border: Border.all(color: Colours.orangeDE8E0C),
+              ),
+              child: Icon(
+                Icons.school_outlined,
+                size: 22.sp,
+                color: Colours.orangeF4BD2F,
+              ),
+            ),
+
+            14.w.horizontalSpace,
+
+            /// TEXT
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Training & Tips',
+                    style: TextStyle(
+                      fontFamily: Fonts.semiBold,
+                      fontSize: 15.sp,
+                      color: Colours.white,
+                    ),
+                  ),
+                  6.h.verticalSpace,
+                  Text(
+                    'Improve your skills and increase earnings',
+                    style: TextStyle(
+                      fontFamily: Fonts.regular,
+                      fontSize: 13.sp,
+                      color: Colours.grey75879A,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            /// ARROW
+            Icon(Icons.chevron_right, color: Colours.grey697C86, size: 22.sp),
+          ],
+        ),
+      ),
     );
   }
 }
