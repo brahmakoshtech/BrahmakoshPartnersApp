@@ -122,7 +122,12 @@ class LoginScreen extends StatelessWidget {
 
                   24.h.verticalSpace,
 
-                  _GoogleLoginButton(onTap: () {}),
+                  _GoogleLoginButton(
+                    onTap: () {
+                      print("[UI Debugger] Google Login Button Tapped");
+                      controller.signInWithGoogle();
+                    },
+                  ),
 
                   16.verticalSpace,
 

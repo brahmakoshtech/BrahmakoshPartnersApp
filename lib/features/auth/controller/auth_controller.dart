@@ -4,9 +4,11 @@ import 'package:brahmakoshpartners/core/services/current_user.dart';
 import 'package:brahmakoshpartners/core/services/socket_service.dart';
 import 'package:brahmakoshpartners/core/services/tokens.dart';
 import 'package:brahmakoshpartners/features/auth/repository/auth_repository.dart';
+import 'package:brahmakoshpartners/features/registration/controller/registration_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:socket_io_client/socket_io_client.dart';
+import 'package:google_sign_in/google_sign_in.dart' as gsi;
 
 class AuthController extends GetxController {
   final AuthRepository repository = AuthRepository();
@@ -121,7 +123,74 @@ class AuthController extends GetxController {
     return true;
   }
 
-  signInWithGoogle() {
-    try {} catch (e) {}
+  bool _isGoogleInitialized = false;
+
+  Future<void> signInWithGoogle() async {
+    print("--------------------------------------------------");
+    print("🚀 [Debugger] STARTING GOOGLE SIGN-IN (API v7)");
+    print("--------------------------------------------------");
+
+    try {
+      if (!_isGoogleInitialized) {
+        print("👉 [Debugger] Initializing GoogleSignIn...");
+        await gsi.GoogleSignIn.instance.initialize();
+        _isGoogleInitialized = true;
+      }
+
+      print("👉 [Debugger] Requesting Authenticate (Interactive)...");
+      final gsi.GoogleSignInAccount googleUser =
+          await gsi.GoogleSignIn.instance.authenticate();
+
+      print("✅ [Debugger] Google User: ${googleUser.email}");
+      print("👉 [Debugger] Retrieving Tokens...");
+
+      // API v7: authentication is a getter, not a Future
+      final gsi.GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      print("✅ [Debugger] ID Token: ${googleAuth.idToken}");
+
+      // API v7: Access Token is retrieved via authorizationClient
+      // Requesting 'email' scope just to get a valid token container
+      final gsi.GoogleSignInClientAuthorization? authz =
+          await googleUser.authorizationClient.authorizationForScopes(['email']);
+
+      print("✅ [Debugger] Access Token: ${authz?.accessToken}");
+
+
+
+      // 1. Save Google User details locally so other controllers can access it
+      await CurrentUser().save({
+        'email': googleUser.email,
+        'profile': {
+          'name': googleUser.displayName,
+          'profileImage': googleUser.photoUrl,
+        },
+        'user': {
+          'email': googleUser.email,
+          'name': googleUser.displayName,
+        }
+      });
+      print("✅ [Debugger] Saved Google User to CurrentUser");
+
+      // 2. Update RegistrationController explicitly
+      // Since it is initialized on startup, it might have missed the email.
+      if (Get.isRegistered<RegistrationController>()) {
+         final regController = Get.find<RegistrationController>();
+         regController.email = googleUser.email;
+         // Also pre-fill name if available
+         regController.nameController.text = googleUser.displayName ?? ""; 
+         print("✅ [Debugger] Updated RegistrationController state");
+      }
+
+      print("🎉 [Debugger] navigating to Send OTP Screen...");
+      Get.toNamed(AppPages.sendOtpNumber);
+      
+      print("--------------------------------------------------");
+    } catch (e, stackTrace) {
+      print("❌ [Debugger] GOOGLE SIGN-IN ERROR:");
+      print(e);
+      print(stackTrace);
+      print("--------------------------------------------------");
+      Get.snackbar("Google Login Error", e.toString());
+    }
   }
 }

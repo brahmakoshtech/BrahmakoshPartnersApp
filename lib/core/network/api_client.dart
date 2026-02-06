@@ -1,7 +1,9 @@
 import 'package:brahmakoshpartners/core/services/tokens.dart';
+import 'package:brahmakoshpartners/core/const/app_urls.dart';
 import 'package:dio/dio.dart';
 import '../globals/logger.dart';
 import 'dio_error_mapper.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class ApiClient {
   late final Dio dio;
@@ -9,7 +11,7 @@ class ApiClient {
   ApiClient() {
     dio = Dio(
       BaseOptions(
-        baseUrl: 'https://backend-jfg8.onrender.com',
+        baseUrl: AppUrls.baseUrl,
         connectTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 15),
         sendTimeout: const Duration(seconds: 30),
@@ -64,6 +66,15 @@ class ApiClient {
           logger.e(error.response?.data);
           return handler.next(error);
         },
+      ),
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+        error: true,
+        compact: true,
+        maxWidth: 90,
       ),
     ]);
   }

@@ -51,9 +51,15 @@ class RegistrationController extends GetxController {
   @override
   onInit() {
     super.onInit();
-    email =
-        CurrentUser().userDetails['email'] ??
-        CurrentUser().userDetails['user']['email'];
+    try {
+      final details = CurrentUser().userDetails;
+      email = details['email'];
+      if (email == null && details['user'] != null) {
+        email = details['user']['email'];
+      }
+    } catch (e) {
+      debugPrint('Error getting email from CurrentUser: $e');
+    }
   }
 
   /// ==========================================================
@@ -226,26 +232,7 @@ class RegistrationController extends GetxController {
     super.onClose();
   }
 
-  void verifyPhoneNoOtp() {
-    if (!isPhoneOtpValid) {
-      Get.snackbar(
-        'Invalid OTP',
-        'Please enter the 6-digit verification code',
-        snackPosition: SnackPosition.TOP,
-      );
-      return;
-    }
 
-    // TODO: API verification
-
-    Get.snackbar(
-      'Verified',
-      'Mobile number verified successfully',
-      snackPosition: SnackPosition.TOP,
-    );
-
-    Get.toNamed(AppPages.completeYourProfile);
-  }
 
   void resendOtp() {
     Get.snackbar(
@@ -271,7 +258,7 @@ class RegistrationController extends GetxController {
 
       await repository.sendOtpToEmail(email: email, password: password);
       return true;
-    } on NoInternetException catch (e) {
+    } on NoInternetException catch (_) {
       Get.snackbar("No Internet !", "Internet connection not available");
       return false;
     } on ApiException catch (e) {
@@ -291,7 +278,7 @@ class RegistrationController extends GetxController {
     try {
       await repository.verifyOtpEmail(otp: otp, email: email!);
       return true;
-    } on NoInternetException catch (e) {
+    } on NoInternetException catch (_) {
       Get.snackbar("No Internet !", "Internet connection not available");
       return false;
     } on ApiException catch (e) {
@@ -312,7 +299,7 @@ class RegistrationController extends GetxController {
         whatsapp: isWhatsappSelected.value,
       );
       return true;
-    } on NoInternetException catch (e) {
+    } on NoInternetException catch (_) {
       Get.snackbar("No Internet !", "Internet connection not available");
       return false;
     } on ApiException catch (e) {
@@ -324,15 +311,55 @@ class RegistrationController extends GetxController {
   }
 
   Future<bool?> verifyMobileOtp({otp}) async {
+    if (otp == null || otp.trim().length != 6) {
+      Get.snackbar(
+        'Invalid OTP',
+        'Please enter the 6-digit verification code',
+        snackPosition: SnackPosition.TOP,
+      );
+      return false;
+    }
+
+    if (email == null) {
+      // Try to reload email from current user if it's lost
+       try {
+        final details = CurrentUser().userDetails;
+        email = details['email'] ?? details['user']?['email'];
+      } catch (e) {
+        debugPrint('Error recovering email: $e');
+      }
+      
+      if (email == null) {
+        Get.snackbar(
+          'Error',
+          'User session lost. Please try registering again.',
+          snackPosition: SnackPosition.TOP,
+        );
+        return false;
+      }
+    }
+
     isLoading.value = true;
     try {
+      if (mobileNumber == null) {
+          // Try to recover mobile number
+          try {
+             final details = CurrentUser().userDetails;
+             // Check various possible locations for phone/mobile
+             mobileNumber = details['phone'] ?? details['mobile'] ?? details['user']?['phone'] ?? details['user']?['mobile'];
+          } catch (e) {
+             debugPrint('Error recovering mobile: $e');
+          }
+      }
+
       await repository.verifyMobileOtp(
         email: email,
+        mobileNumber: mobileNumber,
         otp: otp,
         whatsapp: isWhatsappSelected.value,
       );
       return true;
-    } on NoInternetException catch (e) {
+    } on NoInternetException catch (_) {
       Get.snackbar("No Internet !", "Internet connection not available");
       return false;
     } on ApiException catch (e) {
@@ -351,7 +378,7 @@ class RegistrationController extends GetxController {
         whatsapp: isWhatsappSelected.value,
       );
       return true;
-    } on NoInternetException catch (e) {
+    } on NoInternetException catch (_) {
       Get.snackbar("No Internet !", "Internet connection not available");
       return false;
     } on ApiException catch (e) {
@@ -374,7 +401,7 @@ class RegistrationController extends GetxController {
         gotra: gowthraController.text,
       );
       return true;
-    } on NoInternetException catch (e) {
+    } on NoInternetException catch (_) {
       Get.snackbar("No Internet !", "Internet connection not available");
       return false;
     } on ApiException catch (e) {
@@ -390,7 +417,7 @@ class RegistrationController extends GetxController {
     try {
       await repository.uploadImage(path: selectedImage.value!.path);
       return true;
-    } on NoInternetException catch (e) {
+    } on NoInternetException catch (_) {
       Get.snackbar("No Internet !", "Internet connection not available");
       return false;
     } on ApiException catch (e) {

@@ -1,4 +1,5 @@
 import 'package:brahmakoshpartners/core/network/api_service.dart';
+import 'package:brahmakoshpartners/core/const/app_urls.dart';
 import 'package:brahmakoshpartners/core/services/current_user.dart';
 import 'package:brahmakoshpartners/core/services/tokens.dart';
 import 'package:dio/dio.dart';
@@ -49,13 +50,13 @@ class RegistrationRepository extends ApiService {
     try {
       final payload = {
         "email": email,
-        "mobile": mobileNumber,
+        "phone": mobileNumber,
         "clientId": "CLI-KBHUMT",
         "otpMethod": whatsapp ? "whatsapp" : "twilio",
       };
 
       final Response response = await apiClient.dio.post(
-        "/api/mobile/user/register/step2",
+        AppUrls.sendOtp,
         data: payload,
       );
       final data = response.data['data'];
@@ -65,17 +66,23 @@ class RegistrationRepository extends ApiService {
     }
   }
 
-  verifyMobileOtp({required email, required otp, bool whatsapp = false}) async {
+  verifyMobileOtp({
+    required email,
+    required otp,
+    required mobileNumber, 
+    bool whatsapp = false
+  }) async {
     try {
       final payload = {
         "email": email,
+        "phone": mobileNumber,
         "otp": otp,
         "clientId": "CLI-KBHUMT",
         "otpMethod": whatsapp ? "whatsapp" : "twilio",
       };
 
       final Response response = await apiClient.dio.post(
-        "/api/mobile/user/register/step2/verify",
+        AppUrls.verifyOtp,
         data: payload,
       );
 
